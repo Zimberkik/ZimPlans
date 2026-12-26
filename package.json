@@ -1,0 +1,19 @@
+{
+  "name": "zimplans-mobile",
+  "version": "1.0.0",
+  "description": "Zim Plans — события с уведомлениями, блокнот по разделам с фото, план жизни, достижения и планы. Мобильное приложение (Capacitor + чистый HTML/CSS/JS).",
+  "private": true,
+  "scripts": {
+    "sync": "npx cap sync android",
+    "build": "powershell -ExecutionPolicy Bypass -File tools/build_android.ps1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.1"
+  }
+}

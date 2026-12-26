@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="ru" data-theme="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0d1b31">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zim Plans">
+<title>Zim Plans</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css?v=41">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>
+  /* режим оформления сразу, ещё до загрузки скриптов: full / snow / off */
+  (function () {
+    var d = new Date(), m = d.getMonth(), day = d.getDate(), s = 'off';
+    if (m === 10) s = day >= 15 ? 'full' : 'off';
+    else if (m === 11 || m === 0 || m === 1) s = 'full';
+    else if (m === 2) s = 'snow';
+    document.documentElement.setAttribute('data-ny', s);
+  })();
+</script>
+<style>
+  /* заставка внутри страницы: показывается мгновенно, чтобы между нативной заставкой и приложением не было чёрного экрана */
+  html,body{background:#090e1e;margin:0}
+  #boot{position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(ellipse 70% 42% at 50% 46%, #1a534f 0%, #123b3e 38%, #0c1a26 72%, #0c1a26 100%);
+    opacity:1; transition:opacity .32s ease; -webkit-tap-highlight-color:transparent}
+  #boot.boot-out{opacity:0; pointer-events:none}
+  .boot-in{display:flex; flex-direction:column; align-items:center; gap:7px; text-align:center;
+    font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+  .boot-tree{font-size:66px; line-height:1; filter:drop-shadow(0 6px 18px rgba(0,0,0,.38))}
+  html[data-ny="snow"] .ny-only, html[data-ny="off"] .ny-only{display:none}
+  .boot-name{font-size:27px; font-weight:800; color:#f2f7f6; letter-spacing:.3px}
+  .boot-sub{font-size:13px; color:#a9c4c2; font-weight:600}
+</style>
+</head>
+<body>
+<div id="boot" aria-hidden="true"><div class="boot-in"><div class="boot-tree ny-only">🎄</div><div class="boot-name">Zim Plans</div><div class="boot-sub">Твои события, заметки и планы</div></div></div>
+<div id="app">
+  <header>
+    <div class="garland" id="garland"></div>
+    <div class="snow-layer" id="snowLayer"></div>
+    <div class="hdr-row">
+      <div class="hdr-logo" id="hdrLogo">❄</div>
+      <div class="hdr-title-wrap">
+        <div class="hdr-title">Zim Plans</div>
+      </div>
+      <button class="hdr-btn" id="btnGuide" aria-label="Гайд">?</button>
+      <button class="hdr-btn" id="btnSettings" aria-label="Настройки">⚙</button>
+    </div>
+  </header>
+  <main id="view"></main>
+  <nav class="bottom" id="navBar"><div class="inner" id="nav"></div></nav>
+</div>
+<button class="fab hidden" id="fab" aria-label="Создать">＋</button>
+<div id="modalRoot"></div>
+<div id="toast" class="hide"></div>
+<script>
+  /* страховка: если приложение не успело отрисоваться — заставка всё равно уйдёт */
+  setTimeout(function () {
+    var b = document.getElementById('boot');
+    if (b && !b.classList.contains('boot-out')) { b.classList.add('boot-out'); setTimeout(function () { try { b.remove(); } catch (e) { } }, 400); }
+  }, 3500);
+</script>
+<script src="vendor/capacitor.js"></script>
+<script src="app.js?v=84"></script>
+</body>
+</html>
