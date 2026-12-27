@@ -66,3 +66,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build_android.ps1
 Скрипт обновляет `www/` из корня, копирует проект в чистый путь `C:\ZimBuild`, собирает через Gradle и кладёт результат в `ZimPlans-debug.apk`, затем ставит на подключённое устройство по adb.
 
 Требуется: JDK (в проекте используется Android Studio JDK), Android SDK, Gradle wrapper из `android/`.
+## Лицензия
+
+MIT — делай что хочешь, только сохраняй копирайт. См. [LICENSE](LICENSE).
